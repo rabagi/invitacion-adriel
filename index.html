@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Estás invitado! Adriel · 3 años y bautizo</title>
+
+  <!-- Vista previa del link en WhatsApp / redes -->
+  <!-- IMPORTANTE: si tu link de Netlify es otro, cambia "adriel-3-anos.netlify.app" en las 2 líneas de abajo -->
+  <meta property="og:url" content="https://adriel-3-anos.netlify.app/">
+  <meta property="og:image" content="https://adriel-3-anos.netlify.app/preview.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="¡Estás invitado! Adriel · 3 años y bautizo 🕷️">
+  <meta property="og:description" content="27 de diciembre, 2:00 pm · Terraza jardín &quot;Los llanitos&quot;. ¡Abre la invitación y confirma tu asistencia!">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_MX">
+  <meta name="description" content="27 de diciembre, 2:00 pm · Terraza jardín &quot;Los llanitos&quot;. ¡Abre la invitación y confirma tu asistencia!">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Bangers', 'cursive'],
+            body: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            spideyRed: '#E62429',
+            spideyDarkRed: '#990000',
+            spideyBlue: '#00509E',
+            spideyDarkBlue: '#002966',
+            spideyYellow: '#FFCC00',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #080d1a;
+      overflow-x: hidden;
+      user-select: none;
+    }
+    
+    /* Fondo con patrón de telaraña radial */
+    .web-background {
+      background-color: #0b1120;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(230, 36, 41, 0.25) 0%, transparent 70%),
+        radial-gradient(circle at 10% 20%, rgba(0, 80, 158, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(0, 80, 158, 0.3) 0%, transparent 50%);
+    }
+
+    /* Telaraña lanzada al tocar / hacer clic */
+    @keyframes webShotExpand {
+      0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2) rotate(-12deg); }
+      65%  { opacity: 0.85; transform: translate(-50%, -50%) scale(1.05) rotate(4deg); }
+      100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.35) rotate(10deg); }
+    }
+    .web-burst {
+      position: fixed;
+      width: 130px;
+      height: 130px;
+      pointer-events: none;
+      z-index: 45; /* encima de la tarjeta, debajo del modal */
+      animation: webShotExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Animaciones de movimiento continuo */
+    @keyframes floatSwing {
+      0% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-12px) rotate(-3deg); }
+      50% { transform: translateY(0px) rotate(0deg); }
+      75% { transform: translateY(-8px) rotate(3deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 15px rgba(230, 36, 41, 0.8)); }
+      50% { filter: drop-shadow(0 0 30px rgba(255, 204, 0, 0.9)); }
+    }
+
+    @keyframes spiderBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.05); }
+    }
+
+    @keyframes webShoot {
+      0% { stroke-dashoffset: 1000; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .animate-float {
+      animation: floatSwing 4.5s ease-in-out infinite;
+    }
+
+    .animate-spidey {
+      animation: spiderBounce 3s ease-in-out infinite;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 3s infinite;
+    }
+
+    /* Hilo de telaraña colgante */
+    .web-line {
+      position: absolute;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+      top: 0;
+      z-index: 5;
+    }
+
+    /* Botón estilo cómic */
+    .comic-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 0 #000;
+    }
+    .comic-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #000;
+    }
+
+    /* Modal Overlay */
+    #start-modal {
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="web-background min-h-screen text-white flex flex-col items-center justify-center p-3 sm:p-6 relative">
+
+
+  <!-- PANTALLA DE INICIO (OVERLAY DE SOBRE INTERACTIVO) -->
+  <div id="start-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
+    <div class="max-w-md w-full bg-gradient-to-b from-spideyRed to-spideyDarkRed rounded-3xl p-6 sm:p-8 text-center border-4 border-spideyYellow shadow-[0_0_50px_rgba(230,36,41,0.7)] relative overflow-hidden">
+      
+      <!-- Icono Máscara Spiderman SVG -->
+      <div class="w-28 h-28 mx-auto mb-4 animate-spidey">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
+          <!-- Head Base -->
+          <path d="M 50 5 C 20 5 10 35 10 60 C 10 82 40 95 50 98 C 60 95 90 82 90 60 C 90 35 80 5 50 5 Z" fill="#E62429" stroke="#111" stroke-width="4"/>
+          <!-- Web Lines on Mask -->
+          <path d="M 50 5 L 50 98 M 10 60 Q 50 75 90 60 M 15 40 Q 50 50 85 40 M 25 20 Q 50 30 75 20" stroke="#000" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <!-- Left Eye -->
+          <path d="M 20 42 C 22 25 42 32 45 48 C 45 58 28 62 20 42 Z" fill="#FFF" stroke="#000" stroke-width="4"/>
+          <!-- Right Eye -->
+          <path d="M 80 42 C 78 25 58 32 55 48 C 55 58 72 62 80 42 Z" fill="#FFF" stroke="#000" stroke-width="4"/>
+        </svg>
+      </div>
+
+      <h2 class="font-display text-4xl sm:text-5xl text-spideyYellow tracking-wider mb-2 drop-shadow-[0_3px_0_#000]">
+        ¡MISION ESPECIAL!
+      </h2>
+      <p class="text-white text-lg font-semibold mb-6">
+        Tienes una invitación secreta de <span class="text-spideyYellow font-bold uppercase underline">Adriel</span>
+      </p>
+
+      <button id="btn-open-invitation" class="comic-btn w-full py-4 px-6 bg-spideyYellow text-black font-display text-2xl tracking-wide rounded-2xl border-2 border-black hover:bg-yellow-300 flex items-center justify-center gap-3">
+        <span>🕷️</span> ABRIR INVITACIÓN <span>🕷️</span>
+      </button>
+
+      <p class="text-xs text-amber-200/80 mt-4">
+        (Al hacer clic se activará la música y los efectos de telaraña)
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL DE LA INVITACIÓN -->
+  <main class="w-full max-w-lg mx-auto relative z-20 my-auto">
+
+    <!-- Control de Música Flotante -->
+    <div class="flex justify-end mb-2 px-2">
+      <button id="btn-audio" class="bg-slate-900/80 border-2 border-spideyYellow text-spideyYellow px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 backdrop-blur-md shadow-lg active:scale-95 transition">
+        <span id="audio-icon">🎵</span>
+        <span id="audio-text">Pausar Música</span>
+      </button>
+    </div>
+
+    <!-- TARJETA PRINCIPAL CON FORMATO DE CÓMIC -->
+    <div class="bg-gradient-to-b from-slate-900 via-spideyDarkBlue to-slate-950 border-4 border-spideyRed rounded-3xl p-5 sm:p-8 shadow-[0_0_40px_rgba(0,80,158,0.6)] relative overflow-hidden animate-float">
+
+      <!-- Hilo colgante visual superior -->
+      <div class="web-line left-12 h-16"></div>
+      <div class="web-line right-12 h-16"></div>
+
+      <!-- Araña decorativa superior derecha -->
+      <div class="absolute top-3 right-4 w-10 h-10 animate-spidey">
+        <svg viewBox="0 0 100 100" class="w-full h-full fill-spideyRed">
+          <circle cx="50" cy="45" r="12" />
+          <circle cx="50" cy="65" r="18" />
+          <!-- Patas -->
+          <path d="M 45 40 Q 20 20 10 35 M 45 45 Q 15 45 5 55 M 45 50 Q 15 65 10 80 M 45 55 Q 25 80 20 95" stroke="#E62429" stroke-width="5" fill="none"/>
+          <path d="M 55 40 Q 80 20 90 35 M 55 45 Q 85 45 95 55 M 55 50 Q 85 65 90 80 M 55 55 Q 75 80 80 95" stroke="#E62429" stroke-width="5" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Encabezado / Insignia superior -->
+      <div class="text-center mt-2 mb-4">
+        <span class="inline-block bg-spideyRed text-white font-display tracking-widest text-lg px-4 py-1 rounded-full border border-spideyYellow shadow-md">
+          ¡ESTÁS INVITADO!
+        </span>
+      </div>
+
+      <!-- Nombre Principal -->
+      <div class="text-center relative">
+        <h1 class="font-display text-6xl sm:text-7xl tracking-wider text-spideyYellow drop-shadow-[0_5px_0_#E62429] mb-1">
+          ADRIEL
+        </h1>
+        <div class="inline-block bg-spideyBlue text-amber-300 font-display text-2xl sm:text-3xl px-4 py-1 rounded-xl border border-blue-400 shadow-lg transform -rotate-1">
+          3 AÑOS Y BAUTIZO
+        </div>
+      </div>
+
+      <!-- Ilustración Central Animada: Spiderman -->
+      <div class="my-6 relative flex justify-center items-center">
+        <!-- Aura brillante de fondo -->
+        <div class="absolute w-44 h-44 rounded-full bg-spideyRed/30 blur-xl animate-glow"></div>
+        
+        <!-- Máscara / Emblema principal -->
+        <div class="w-36 h-36 sm:w-44 sm:h-44 relative z-10 animate-spidey">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <!-- Circulo marco -->
+            <circle cx="100" cy="100" r="90" fill="#002966" stroke="#FFCC00" stroke-width="6"/>
+            <!-- Telaraña marco -->
+            <path d="M 100 10 L 100 190 M 10 100 L 190 100 M 36 36 L 164 164 M 36 164 L 164 36" stroke="#00509E" stroke-width="3"/>
+            <!-- Máscara de Spidey -->
+            <path d="M 100 30 C 50 30 35 80 35 120 C 35 155 85 175 100 180 C 115 175 165 155 165 120 C 165 80 150 30 100 30 Z" fill="#E62429" stroke="#111" stroke-width="5"/>
+            <!-- Líneas de web en la cara -->
+            <path d="M 100 30 L 100 180 M 35 120 Q 100 145 165 120 M 42 85 Q 100 105 158 85 M 55 55 Q 100 70 145 55" stroke="#000" stroke-width="2" fill="none" opacity="0.5"/>
+            <!-- Ojo Izquierdo -->
+            <path d="M 52 90 C 55 60 88 72 92 100 C 92 118 65 125 52 90 Z" fill="#FFFFFF" stroke="#080d1a" stroke-width="7"/>
+            <!-- Ojo Derecho -->
+            <path d="M 148 90 C 145 60 112 72 108 100 C 108 118 135 125 148 90 Z" fill="#FFFFFF" stroke="#080d1a" stroke-width="7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Frase Destacada de Invitación -->
+      <div class="text-center mb-6">
+        <p class="font-display text-4xl sm:text-5xl text-white tracking-wide drop-shadow-[0_4px_0_#000]">
+          ¡TE ESPERAMOS!
+        </p>
+        <p class="text-blue-200 text-sm sm:text-base mt-1 font-semibold">
+          ¡Acompáñame a celebrar este día tan especial!
+        </p>
+      </div>
+
+      <!-- DETALLES DEL EVENTO (TARJETAS INFROMACTIVAS) -->
+      <div class="space-y-3 mb-6">
+        
+        <!-- Lugar -->
+        <div class="bg-slate-900/90 border-2 border-spideyRed rounded-2xl p-4 flex items-center gap-4 shadow-md transform hover:scale-[1.02] transition">
+          <div class="w-12 h-12 rounded-xl bg-spideyRed flex items-center justify-center text-2xl shrink-0 border border-spideyYellow">
+            🏰
+          </div>
+          <div>
+            <div class="text-xs text-spideyYellow font-bold tracking-wider uppercase">Lugar</div>
+            <div class="text-lg font-extrabold text-white leading-tight">Terraza jardín "Los llanitos"</div>
+          </div>
+        </div>
+
+        <!-- Fecha y Hora Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Fecha -->
+          <div class="bg-slate-900/90 border-2 border-spideyBlue rounded-2xl p-3.5 flex items-center gap-3 shadow-md transform hover:scale-[1.02] transition">
+            <div class="w-10 h-10 rounded-xl bg-spideyBlue flex items-center justify-center text-xl shrink-0 border border-blue-300">
+              📅
+            </div>
+            <div>
+              <div class="text-xs text-blue-300 font-bold uppercase">Fecha</div>
+              <div class="text-base font-extrabold text-white">27 de Diciembre</div>
+            </div>
+          </div>
+
+          <!-- Hora -->
+          <div class="bg-slate-900/90 border-2 border-spideyBlue rounded-2xl p-3.5 flex items-center gap-3 shadow-md transform hover:scale-[1.02] transition">
+            <div class="w-10 h-10 rounded-xl bg-spideyBlue flex items-center justify-center text-xl shrink-0 border border-blue-300">
+              ⏰
+            </div>
+            <div>
+              <div class="text-xs text-blue-300 font-bold uppercase">Hora</div>
+              <div class="text-base font-extrabold text-white">2:00 pm</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTONES DE ACCIÓN -->
+      <div class="space-y-3">
+        <!-- Confirmar Asistencia (WhatsApp) -->
+        <button id="btn-whatsapp" class="comic-btn w-full py-3.5 px-4 bg-green-600 hover:bg-green-500 text-white font-display text-xl tracking-wider rounded-2xl border-2 border-black flex items-center justify-center gap-2">
+          <span>💬</span> CONFIRMAR ASISTENCIA
+        </button>
+
+      </div>
+
+      <!-- Pie de tarjeta con telaraña decorativa -->
+      <div class="mt-6 text-center text-xs text-slate-400 font-medium">
+        Toca cualquier parte de la pantalla para lanzar telarañas 🕸️
+      </div>
+
+    </div>
+  </main>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-spideyYellow text-black font-extrabold px-6 py-3 rounded-full border-2 border-black shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none z-50 text-center text-sm">
+    ¡Datos copiados con éxito!
+  </div>
+
+  <!-- LÓGICA JAVASCRIPT Y MÚSICA CON WEB AUDIO API -->
+  <script>
+    // --- ESTADO GLOBAL Y AUDIO ---
+    let audioCtx = null;
+    let isPlaying = false;
+    let nextNoteTime = 0;
+    let currentNoteIndex = 0;
+    let timerId = null;
+
+    // Notas de la melodía de Spiderman Infantil
+    const melody = [
+      { note: 'E4', duration: 0.25 },
+      { note: 'G4', duration: 0.25 },
+      { note: 'A4', duration: 0.5 },
+      { note: 'E4', duration: 0.25 },
+      { note: 'G4', duration: 0.25 },
+      { note: 'Bb4', duration: 0.5 },
+      { note: 'E4', duration: 0.25 },
+      { note: 'G4', duration: 0.25 },
+      { note: 'A4', duration: 0.4 },
+      { note: 'G4', duration: 0.25 },
+      { note: 'E4', duration: 0.6 },
+
+      { note: 'A4', duration: 0.25 },
+      { note: 'C5', duration: 0.25 },
+      { note: 'D5', duration: 0.5 },
+      { note: 'A4', duration: 0.25 },
+      { note: 'C5', duration: 0.25 },
+      { note: 'Eb5', duration: 0.5 },
+      { note: 'A4', duration: 0.25 },
+      { note: 'C5', duration: 0.25 },
+      { note: 'D5', duration: 0.4 },
+      { note: 'C5', duration: 0.25 },
+      { note: 'A4', duration: 0.6 }
+    ];
+
+    const noteFrequencies = {
+      'E4': 329.63, 'G4': 392.00, 'A4': 440.00, 'Bb4': 466.16,
+      'C5': 523.25, 'D5': 587.33, 'Eb5': 622.25
+    };
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration) {
+      if (!audioCtx || !isPlaying) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      // Sonido de sintetizador brillante y alegre
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function scheduler() {
+      while (nextNoteTime < audioCtx.currentTime + 0.1) {
+        const currentNote = melody[currentNoteIndex];
+        const freq = noteFrequencies[currentNote.note];
+        playTone(freq, currentNote.duration);
+        
+        nextNoteTime += currentNote.duration + 0.05;
+        currentNoteIndex = (currentNoteIndex + 1) % melody.length;
+      }
+      if (isPlaying) {
+        timerId = setTimeout(scheduler, 50);
+      }
+    }
+
+    function startMusic() {
+      initAudio();
+      if (!isPlaying) {
+        isPlaying = true;
+        nextNoteTime = audioCtx.currentTime;
+        scheduler();
+        updateAudioBtn(true);
+      }
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      if (timerId) clearTimeout(timerId);
+      updateAudioBtn(false);
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    }
+
+    function updateAudioBtn(playing) {
+      const icon = document.getElementById('audio-icon');
+      const text = document.getElementById('audio-text');
+      if (playing) {
+        icon.textContent = '🔊';
+        text.textContent = 'Pausar Música';
+      } else {
+        icon.textContent = '🔇';
+        text.textContent = 'Activar Música';
+      }
+    }
+
+    // --- TELARAÑA AL TOCAR LA PANTALLA ---
+    function spawnWebBurst(x, y) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'web-burst';
+      wrapper.style.left = `${x}px`;
+      wrapper.style.top = `${y}px`;
+      wrapper.innerHTML = `
+        <svg viewBox="0 0 120 120" style="width:100%;height:100%;overflow:visible">
+          <g stroke="#ffffff" stroke-width="1.6" fill="none" opacity="0.92">
+            <line x1="60" y1="60" x2="60" y2="6" />
+            <line x1="60" y1="60" x2="60" y2="114" />
+            <line x1="60" y1="60" x2="6" y2="60" />
+            <line x1="60" y1="60" x2="114" y2="60" />
+            <line x1="60" y1="60" x2="22" y2="22" />
+            <line x1="60" y1="60" x2="98" y2="98" />
+            <line x1="60" y1="60" x2="98" y2="22" />
+            <line x1="60" y1="60" x2="22" y2="98" />
+            <polygon points="60,34 78,42 86,60 78,78 60,86 42,78 34,60 42,42" stroke="#fbbf24" stroke-width="1.4" />
+            <polygon points="60,18 90,30 102,60 90,90 60,102 30,90 18,60 30,30" />
+          </g>
+        </svg>
+      `;
+      document.body.appendChild(wrapper);
+      setTimeout(() => wrapper.remove(), 860);
+    }
+
+    // Lanzar telaraña al tocar o hacer clic (excepto sobre botones o con el sobre de inicio abierto)
+    document.addEventListener('pointerdown', (event) => {
+      const startModal = document.getElementById('start-modal');
+      if (startModal && startModal.style.display !== 'none') return;
+      if (event.target.closest('button')) return;
+      spawnWebBurst(event.clientX, event.clientY);
+    });
+
+    // --- INTERACCIONES DE INTERFAZ ---
+
+    // Botón abrir invitación (Modal)
+    document.getElementById('btn-open-invitation').addEventListener('click', () => {
+      const modal = document.getElementById('start-modal');
+      modal.style.transition = 'opacity 0.5s ease';
+      modal.style.opacity = '0';
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 500);
+
+      startMusic();
+      spawnWebBurst(window.innerWidth / 2, window.innerHeight / 2);
+    });
+
+    // Botón de Música
+    document.getElementById('btn-audio').addEventListener('click', toggleMusic);
+
+    // Botón Confirmar Asistencia por WhatsApp
+    document.getElementById('btn-whatsapp').addEventListener('click', () => {
+      const telefono = '527531453296'; // 52 = México + número a 10 dígitos
+      const text = encodeURIComponent('¡Hola! Confirmo mi asistencia para los 3 años y bautizo de Adriel el 27 de diciembre a las 2:00 pm 🕷️🎉');
+      const url = `https://wa.me/${telefono}?text=${text}`;
+      const ventana = window.open(url, '_blank');
+      if (!ventana) window.location.href = url; // respaldo si el navegador bloquea la ventana
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
